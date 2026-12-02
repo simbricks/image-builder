@@ -149,6 +149,8 @@ source "qemu" "image" {
   net_device       = "virtio-net"
   disk_interface   = "virtio"
   disk_compression = var.compressed
+  disk_discard       = "unmap"
+  disk_detect_zeroes = "unmap"
 
   # cloud-init NoCloud seed over packer's HTTP server (via SMBIOS serial), so no
   # CD image and no xorriso/mkisofs on the host.
